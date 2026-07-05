@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ada Nakamura — Front-End Developer</title>
+<meta name="description" content="Portfolio of Ada Nakamura, front-end developer. Projects, skills, and contact." />
+
+<!--
+  ============================================================================
+  BUILT WITH: HTML + Tailwind CSS (via CDN) — NO custom JavaScript.
+  The only <script> tags on this page are (1) the Tailwind CDN build itself
+  and (2) a tiny inline object that only EXTENDS Tailwind's theme (colors /
+  fonts). Neither contains logic, event handlers, or interactivity code.
+  All interactivity (the mobile hamburger menu) is done with the pure-CSS
+  "checkbox hack": a hidden checkbox + <label> + Tailwind's `peer` variant.
+  ============================================================================
+-->
+
+<!-- Google Fonts: Fraunces (display serif), Work Sans (body), IBM Plex Mono (labels/utility) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN (no build step / no custom app logic) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // Theme EXTENSION only — colors, fonts, no interactive logic.
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          linen: '#EEF0E7',   // page background — pale sage-tinted paper
+          card:  '#FAF9F3',   // card / panel background
+          ink:   '#1F2A24',   // near-black deep forest, primary text
+          muted: '#5B665F',   // secondary text
+          brass: '#B08D57',   // accent — stamped brass
+          teal:  '#1F3A3D'    // secondary accent — deep teal
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          body: ['"Work Sans"', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* Small utilities Tailwind's CDN build can't express as classes */
+  html { scroll-behavior: smooth; }
+  .stamp {
+    /* "Routing stamp" signature element used on project cards */
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+    transform: rotate(-2deg);
+  }
+  .stamp:nth-child(2) { transform: rotate(1.5deg); }
+  .stamp:nth-child(3) { transform: rotate(-1deg); }
+
+  /* Hamburger → X transition, driven purely by the peer-checked checkbox state */
+  #nav-toggle:checked ~ .nav-row .bar-1 { transform: translateY(7px) rotate(45deg); }
+  #nav-toggle:checked ~ .nav-row .bar-2 { opacity: 0; }
+  #nav-toggle:checked ~ .nav-row .bar-3 { transform: translateY(-7px) rotate(-45deg); }
+</style>
+</head>
+
+<body class="bg-linen text-ink font-body antialiased">
+
+  <!-- ======================================================================
+       NAV — sticky to the top of the viewport at all breakpoints.
+       Mobile menu uses the CSS-only "checkbox hack": the checkbox below is
+       invisible; the <label> (hamburger icon) toggles it; a later sibling
+       panel reacts to :checked via Tailwind's `peer-checked` variant.
+       No JavaScript involved.
+  ====================================================================== -->
+  <nav class="sticky top-0 z-50 bg-linen/95 backdrop-blur border-b border-ink/15">
+
+    <!-- Hidden checkbox = the menu's open/closed state -->
+    <input type="checkbox" id="nav-toggle" class="peer hidden" />
+
+    <div class="nav-row flex items-center justify-between px-6 md:px-12 py-4">
+      <a href="#home" class="font-display text-xl tracking-tight">Chibuzor Juliet <span class="text-brass">.</span></a>
+
+      <!-- Desktop links: hidden on mobile, flex from md breakpoint up -->
+      <div class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-ink/80">
+        <a href="#home" class="hover:text-brass transition-colors">Home</a>
+        <a href="#about" class="hover:text-brass transition-colors">About</a>
+        <a href="#projects" class="hover:text-brass transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-brass transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-brass transition-colors">Contact</a>
+        <a href="image/CHIBUZOR CHINECHEREM JULIET - Copy.docx" download
+           class="border border-ink px-3 py-1.5 hover:bg-ink hover:text-linen transition-colors">Résumé</a>
+      </div>
+
+      <!-- Hamburger button (label bound to the checkbox above via `for`) -->
+      <label for="nav-toggle" aria-label="Toggle menu" class="md:hidden relative z-50 w-8 h-6 flex flex-col justify-between cursor-pointer">
+        <span class="bar-1 block h-0.5 w-full bg-ink transition-transform origin-center"></span>
+        <span class="bar-2 block h-0.5 w-full bg-ink transition-opacity"></span>
+        <span class="bar-3 block h-0.5 w-full bg-ink transition-transform origin-center"></span>
+      </label>
+    </div>
+
+    <!-- Mobile menu panel: closed (hidden) by default, shown when the
+         checkbox is checked, via `peer-checked:flex`. Only visible below md. -->
+    <div class="hidden peer-checked:flex md:hidden flex-col gap-1 px-6 pb-6 font-mono text-sm uppercase tracking-widest bg-linen border-b border-ink/15">
+      <a href="#home" class="py-3 border-b border-ink/10">Home</a>
+      <a href="#about" class="py-3 border-b border-ink/10">About</a>
+      <a href="#projects" class="py-3 border-b border-ink/10">Projects</a>
+      <a href="#skills" class="py-3 border-b border-ink/10">Skills</a>
+      <a href="#contact" class="py-3 border-b border-ink/10">Contact</a>
+      <a href="image/CHIBUZOR CHINECHEREM JULIET - Copy.docx" download class="py-3 text-brass">Download Résumé</a>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       HOME — full-screen photo section. Replace the <img> src below with
+       your own photo (recommended: a tall portrait, min. 1200×1600px).
+  ====================================================================== -->
+  <section id="home" class="relative min-h-screen w-full flex items-end">
+    <!-- Full-bleed photo. object-cover keeps it filling the screen at any ratio. -->
+    <img
+      src="image/WhatsApp Image 2026-06-15 at 2.21.43 PM (1).jpeg"
+      alt="Portrait of Chibuzor Juliet"
+      class="absolute inset-0 w-full h-full object-cover object-top " />
+
+    <!-- Gradient scrim so the overlaid text stays readable on any photo -->
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
+
+    <div class="relative z-10 px-6 md:px-16 pb-20 md:pb-24 max-w-3xl">
+      <p class="font-mono uppercase tracking-[0.2em] text-brass text-xs md:text-sm mb-4">Front-End Developer · UI Engineer</p>
+      <h1 class="font-display text-linen text-5xl sm:text-6xl md:text-7xl leading-[1.05]">Chibuzor Chinecherem Juliet</h1>
+      <p class="mt-6 text-linen/85 max-w-xl">
+        I build fast, accessible interfaces and carry projects the whole way —
+        from the first sketch to the day it ships.
+      </p>
+
+      <div class="mt-9 flex flex-wrap gap-4">
+        <!--
+          ATS-COMPLIANT RÉSUMÉ LINK
+          Point this at a single-column, text-based PDF (no tables/columns,
+          no icons-as-text, standard headings) so applicant tracking systems
+          can parse it correctly. Replace the href with your real file path.
+        -->
+        <a href="image/CHIBUZOR CHINECHEREM JULIET - Copy.docx" download
+           class="font-mono text-xs uppercase tracking-widest bg-brass text-ink px-6 py-3 rounded-sm hover:bg-linen transition-colors">
+          Download Résumé (ATS-friendly PDF)
+        </a>
+        <a href="#projects"
+           class="font-mono text-xs uppercase tracking-widest border border-linen text-linen px-6 py-3 rounded-sm hover:bg-linen hover:text-ink transition-colors">
+          View Work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       ABOUT — photo runs beside the copy instead of full-screen here.
+  ====================================================================== -->
+  <section id="about" class="bg-card px-6 md:px-16 py-24">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+
+      <!-- Side photo: swap the src for a second, more casual/working photo -->
+      <img
+        src="image/WhatsApp Image 2026-06-15 at 2.20.42 PM.jpeg"
+        alt="Juliet at work"
+        class="w-full max-w-md mx-auto md:mx-0 rounded-sm border border-ink/10 order-2 md:order-1" />
+
+      <div class="order-1 md:order-2">
+        <p class="font-mono uppercase tracking-widest text-brass text-xs mb-3">About</p>
+        <h2 class="font-display text-3xl md:text-4xl mb-6">Curious about how things work, then about how to make them work better.</h2>
+        <p class="text-muted leading-relaxed mb-4">
+          I'm a front-end developer who cares equally about the pixel and the
+          person behind the screen. Most of my work sits at the seam between
+          design and engineering — turning a rough idea into something that's
+          fast, accessible, and pleasant to actually use.
+        </p>
+        <p class="text-muted leading-relaxed mb-8">
+          Outside of client work, I sketch UI systems, read about typography,
+          and keep a running list of small interactions worth stealing.
+        </p>
+        <ul class="flex flex-wrap gap-2 font-mono text-xs uppercase tracking-wide">
+          <li class="border border-ink/20 px-3 py-1.5 rounded-sm">HTML5</li>
+          <li class="border border-ink/20 px-3 py-1.5 rounded-sm">Tailwind CSS</li>
+          <li class="border border-ink/20 px-3 py-1.5 rounded-sm">JavaScript</li>
+          <li class="border border-ink/20 px-3 py-1.5 rounded-sm">Accessibility</li>
+          <li class="border border-ink/20 px-3 py-1.5 rounded-sm">GitHub/li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PROJECTS — 6 cards styled like case files. Each card shows a
+       high-level problem summary, then a 3-stage "routing stamp" trail
+       (Design → Build → Ship) describing how the project actually moved.
+  ====================================================================== -->
+  <section id="projects" class="px-6 md:px-16 py-24">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono uppercase tracking-widest text-brass text-xs mb-3">Selected Work</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-14">Six problems, six ships.</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Project Card 1 -->
+        <article class="bg-card border border-ink/15 rounded-sm p-6 flex flex-col gap-4">
+          <div class="flex justify-between items-start font-mono text-xs text-muted">
+            <span class="text-brass">FILE NO. 01</span>
+            <span>2026</span>
+          </div>
+          <h3 class="font-display text-2xl">project_3_marketplace</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Building a marketplace website is different from a standard e-commerce store.
+             Instead of selling your own inventory
+            , you are building a platform that matches buyers with independent sellers.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Design</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Build</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Ship</span>
+          </div>
+          <ul class="text-xs text-muted space-y-1.5 leading-relaxed">
+            <li><span class="text-ink font-medium">Design —</span> marketplace is a unique site design purchase easy for the customers</li>
+            <li><span class="text-ink font-medium">Build —</span> html front-end for website.</li>
+            <li><span class="text-ink font-medium">Ship —</span>Shipping the marketplace experience means continuous improvement based on user or customer feedback.</li>
+          </ul>
+          <div class="flex gap-4 mt-2 font-mono text-[11px] uppercase tracking-wide text-brass">
+            <a href="#" class="hover:underline">Live</a>
+            <a href="#https://github.com/chinecheremjuliet74-max/project_3_marketplace.html" class="hover:underline">Code</a>
+          </div>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article class="bg-card border border-ink/15 rounded-sm p-6 flex flex-col gap-4">
+          <div class="flex justify-between items-start font-mono text-xs text-muted">
+            <span class="text-brass">FILE NO. 02</span>
+            <span>2026</span>
+          </div>
+          <h3 class="font-display text-2xl">tailwind-practice</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Tailwind CSS showcases how to build a modern CSS Framework using Tailwind CSS. 
+            The design focuses on Perfect documentation and Responsive design
+          </p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Design</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Build</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Ship</span>
+          </div>
+          <ul class="text-xs text-muted space-y-1.5 leading-relaxed">
+            <li><span class="text-ink font-medium">Design —</span> Use the Tailwind CLI to quickly install, compile, and build your interface locally before deploying.</li>
+            <li><span class="text-ink font-medium">Build —</span> build a simple web page using Tailwind </li>
+            <li><span class="text-ink font-medium">Ship —</span> Shipping the tailwind experience means continuous improvement based on user or customer feedback.</li>
+          </ul>
+          <div class="flex gap-4 mt-2 font-mono text-[11px] uppercase tracking-wide text-brass">
+            <a href="#https://chinecheremjuliet74-max.github.io/chibuzor-tailwind-project/" class="hover:underline">Live</a>
+            <a href="#https://github.com/chinecheremjuliet74-max/chibuzor-tailwind-project.git" class="hover:underline">Code</a>
+          </div>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article class="bg-card border border-ink/15 rounded-sm p-6 flex flex-col gap-4">
+          <div class="flex justify-between items-start font-mono text-xs text-muted">
+            <span class="text-brass">FILE NO. 03</span>
+            <span>2026</span>
+          </div>
+          <h3 class="font-display text-2xl">Travel site</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            The travel site is an adventure site where you can book your trip and have fun with your family and friends.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Design</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Build</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Ship</span>
+          </div>
+          <ul class="text-xs text-muted space-y-1.5 leading-relaxed">
+            <li><span class="text-ink font-medium">Design —</span> the site is design to make your trip easy</li>
+            <li><span class="text-ink font-medium">Build —</span> html/ tailwind css with a responsive Design </li>
+            <li><span class="text-ink font-medium">Ship —</span> Shipping the travel-site experience means continuous improvement based on user or customer feedback.</li>
+          </ul>
+          <div class="flex gap-4 mt-2 font-mono text-[11px] uppercase tracking-wide text-brass">
+            <a href="#https://chinecheremjuliet74-max.github.io/travel-adventure--group-18-CSS-HTML/" class="hover:underline">Live</a>
+            <a href="#https://github.com/chinecheremjuliet74-max/travel-adventure--group-18-CSS-HTML.git" class="hover:underline">Code</a>
+          </div>
+        </article>
+
+        <!-- Project Card 4 -->
+        <article class="bg-card border border-ink/15 rounded-sm p-6 flex flex-col gap-4">
+          <div class="flex justify-between items-start font-mono text-xs text-muted">
+            <span class="text-brass">FILE NO. 04</span>
+            <span>2026</span>
+          </div>
+          <h3 class="font-display text-2xl">personal-portfolio</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            A personal portfolio for ship building and design showcases your ability to move from an initial 
+            concept and naval architecture to the final construction and validation of a vessel.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Design</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Build</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Ship</span>
+          </div>
+          <ul class="text-xs text-muted space-y-1.5 leading-relaxed">
+            <li><span class="text-ink font-medium">Design —</span> A website design for personal identifaction</li>
+            <li><span class="text-ink font-medium">Build —</span> using tailwind a portfolio that shines online. From design and UX to SEO and mobile,</li>
+            <li><span class="text-ink font-medium">Ship —</span> Shipping the personal-portfolio experience means continuous improvement based on user or customer feedback.</li>
+          </ul>
+          <div class="flex gap-4 mt-2 font-mono text-[11px] uppercase tracking-wide text-brass">
+            <a href="#https://chinecheremjuliet74-max.github.io/chibuzor-personal-portfolio-HTML-CSS/" class="hover:underline">Live</a>
+            <a href="#https://github.com/chinecheremjuliet74-max/chibuzor-personal-portfolio-HTML-CSS.git" class="hover:underline">Code</a>
+          </div>
+        </article>
+
+        <!-- Project Card 5 -->
+        <article class="bg-card border border-ink/15 rounded-sm p-6 flex flex-col gap-4">
+          <div class="flex justify-between items-start font-mono text-xs text-muted">
+            <span class="text-brass">FILE NO. 05</span>
+            <span>2026</span>
+          </div>
+          <h3 class="font-display text-2xl">Field Research </h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Field researchers lost data when working offline. Field Notes
+            captures text, photos, and GPS pins with no connection required.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Design</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Build</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Ship</span>
+          </div>
+          <ul class="text-xs text-muted space-y-1.5 leading-relaxed">
+            <li><span class="text-ink font-medium">Design —</span> Tested low-connectivity flows in airplane mode from day one of the design process.</li>
+            <li><span class="text-ink font-medium">Build —</span> Offline-first PWA using IndexedDB with background sync when a signal returns.</li>
+            <li><span class="text-ink font-medium">Ship —</span> Field-tested with a university research team for a full season before release.</li>
+          </ul>
+          <div class="flex gap-4 mt-2 font-mono text-[11px] uppercase tracking-wide text-brass">
+            <a href="#" class="hover:underline">Live</a>
+            <a href="#" class="hover:underline">Code</a>
+          </div>
+        </article>
+
+        <!-- Project Card 6 -->
+        <article class="bg-card border border-ink/15 rounded-sm p-6 flex flex-col gap-4">
+          <div class="flex justify-between items-start font-mono text-xs text-muted">
+            <span class="text-brass">FILE NO. 06</span>
+            <span>2026</span>
+          </div>
+          <h3 class="font-display text-2xl">mama-put</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            "Mama put" is a widely popular Nigerian Pidgin term for roadside food vendors who serve
+             affordable, home-cooked traditional meals. The name originates from how customers
+             ask vendors—often referred to as "mama"—to "put" portions of food on their plates. 
+          </p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Design</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Build</span>
+            <span class="stamp px-2.5 py-1 text-[10px] font-mono uppercase text-teal">Ship</span>
+          </div>
+          <ul class="text-xs text-muted space-y-1.5 leading-relaxed">
+            <li><span class="text-ink font-medium">Design —</span>  A successful Mama-Put hinges on unique selling points and warm, traditional vibes.</li>
+            <li><span class="text-ink font-medium">Build —</span> Building a traditional Mama-Put doesn't require millions in capital.</li>
+            <li><span class="text-ink font-medium">Ship —</span>  Shipping the Mama-Put experience means continuous improvement based on user or customer feedback.</li>
+          </ul>
+          <div class="flex gap-4 mt-2 font-mono text-[11px] uppercase tracking-wide text-brass">
+            <a href="#https://chinecheremjuliet74-max.github.io/AI-mamaput-project/" class="hover:underline">Live</a>
+            <a href="#https://github.com/chinecheremjuliet74-max/AI-mamaput-project" class="hover:underline">Code</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SKILLS
+  ====================================================================== -->
+  <section id="skills" class="bg-teal text-linen px-6 md:px-16 py-24">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono uppercase tracking-widest text-brass text-xs mb-3">Skills</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-14">What I bring to a project.</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <h3 class="font-mono uppercase text-xs tracking-widest text-brass mb-4">Markup &amp; Style</h3>
+          <ul class="space-y-2 text-sm text-linen/85">
+            <li>HTML5 &amp; Semantic Markup</li>
+            <li>CSS3 &amp; Vanilla CSS</li>
+            <li>CSS3 &amp; Tailwind CSS</li>
+            <li>Responsive Layouts</li>
+            <li>Accessibility (WCAG)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-mono uppercase text-xs tracking-widest text-brass mb-4">Scripting</h3>
+          <ul class="space-y-2 text-sm text-linen/85">
+            <li>JavaScript (ES6+)</li>
+            <li>React &amp; Vue</li>
+            <li>REST &amp; GraphQL APIs</li>
+            <li>State Management</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-mono uppercase text-xs tracking-widest text-brass mb-4">Process</h3>
+          <ul class="space-y-2 text-sm text-linen/85">
+            <li>User Research</li>
+            <li>full-stack &amp; programmer</li>
+            <li>Design Systems</li>
+            <li>Usability Testing</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-mono uppercase text-xs tracking-widest text-brass mb-4">Tooling</h3>
+          <ul class="space-y-2 text-sm text-linen/85">
+            <li>Git &amp; GitHub</li>
+            <li>chromo develop</li>
+            <li>VS.code</li>
+            <li>Performance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CONTACT
+       Static, JS-free contact options: a mailto form (works without any
+       server or script — it opens the user's email client) plus direct links.
+  ====================================================================== -->
+  <section id="contact" class="px-6 md:px-16 py-24">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="font-mono uppercase tracking-widest text-brass text-xs mb-3">Contact</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-6">Let's build something.</h2>
+      <p class="text-muted mb-10">
+        Open to front-end roles and freelance projects. The fastest way to
+        reach me is email — the form below opens it directly, no back end required.
+      </p>
+
+      <!--
+        `mailto:` action means this form needs no server or JavaScript:
+        submitting it opens the visitor's default email client with the
+        fields pre-filled in the message body.
+      -->
+      <form action="mailto:hello@adanakamura.dev" method="post" enctype="text/plain"
+            class="text-left max-w-xl mx-auto space-y-5">
+        <div>
+          <label for="name" class="block font-mono text-xs uppercase tracking-widest mb-2">Name</label>
+          <input id="name" name="Name" type="text" required
+                 class="w-full bg-card border border-ink/20 rounded-sm px-4 py-3 focus:outline-none focus:border-brass" />
+        </div>
+        <div>
+          <label for="email" class="block font-mono text-xs uppercase tracking-widest mb-2">Email</label>
+          <input id="email" name="Email" type="email" required
+                 class="w-full bg-card border border-ink/20 rounded-sm px-4 py-3 focus:outline-none focus:border-brass" />
+        </div>
+        <div>
+          <label for="message" class="block font-mono text-xs uppercase tracking-widest mb-2">Message</label>
+          <textarea id="message" name="Message" rows="5" required
+                    class="w-full bg-card border border-ink/20 rounded-sm px-4 py-3 focus:outline-none focus:border-brass"></textarea>
+        </div>
+        <button type="submit"
+                class="font-mono text-xs uppercase tracking-widest bg-ink text-linen px-6 py-3 rounded-sm hover:bg-brass hover:text-ink transition-colors">
+          Send Message
+        </button>
+      </form>
+
+      <div class="flex justify-center gap-6 mt-10 font-mono text-xs uppercase tracking-widest text-muted">
+        <a href="mailto:chinecheremjuliet74@gmail.com" class="hover:text-brass">Email</a>
+        <a href="https://github.com/chinecheremjuliet74-max" class="hover:text-brass">GitHub</a>
+        <a href="https://twitter.com/@chinechere58192" class="hover:text-brass">Twitter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER — sticky to the bottom of the viewport.
+  ====================================================================== -->
+  <footer class="sticky bottom-0 z-40 bg-ink text-linen/70 border-t border-brass/30">
+    <div class="max-w-6xl mx-auto px-6 md:px-16 py-3 flex flex-wrap gap-2 justify-between items-center font-mono text-[11px] uppercase tracking-widest">
+      <span>&copy; 2026 Chibuzor Juliet</span>
+      <a href="#home" class="hover:text-brass">Back to top ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
